@@ -40,3 +40,6 @@ aside a{display:block;padding-bottom:6px}
 .note{font:15px/1.6 system-ui;color:#515e58}
 time{font-size:23px;font-style:italic}
 @media(max-width:750px){.pair,article,.list{display:block}.branch{display:block;margin-bottom:16px;padding:24px}nav{gap:14px}nav a:first-child{font-size:19px}header{padding:34px 0 20px}.row{font-size:17px}.branch svg{width:94px}.branch p{max-width:90%}}
+.lineage{background:#e8edea;padding:16px 20px;margin:14px 0}
+.lineage div{border-left:2px solid #a3b7ac;margin:8px 0 0 5px;padding:3px 0 3px 16px}
+.lineage div div{font-size:16px}
