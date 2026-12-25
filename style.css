@@ -69,3 +69,9 @@ figure{margin:0 0 28px}figure img{display:block;max-width:100%;width:100%;max-he
 figcaption{padding-top:10px;font-size:17px}figcaption small{margin:8px 0;font-size:11px;letter-spacing:.07em}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media(max-width:800px){nav{flex-wrap:wrap;gap:12px}nav a:first-child{flex-basis:100%}.mapbox,.gallery{display:block}#kin{height:auto;border:0}.zoom{margin-left:0}.controls select{max-width:72vw}#view{height:390px}}
+.family-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:20px;background:#e2eae3;margin:0 0 32px;padding:22px 24px;border-top:2px solid #42675d}
+.arnold .family-panel{background:#e6edf1;border-color:#426584}
+.family-panel small{margin:0 0 7px}.family-panel a{display:block;font-size:17px;padding:3px 0}
+.family-panel+article aside>a{margin-bottom:12px}
+header:has(+.family-panel){padding-bottom:6px}
+@media(max-width:560px){.family-panel{grid-template-columns:1fr 1fr;padding:16px;gap:16px}.family-panel a{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.family-panel small{letter-spacing:.06em}}
