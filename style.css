@@ -129,3 +129,6 @@ section[id^=g] .row span{max-width:36%}
 @media(max-width:960px){nav{flex-wrap:wrap;gap:13px}}
 .pending{height:auto;border-left:3px solid var(--line)}
 .pending b{color:var(--accent);font:600 15px system-ui}
+.journey .regional::before{content:"";position:absolute;inset:-9px;border:2px dashed #69401c;border-radius:50%;background:#a447211a;pointer-events:none}
+.journey .regional.home::before{border-color:#176451;background:#17645118}
+.area-tag{display:block;width:fit-content;font:600 12px system-ui;color:#754021;background:#f5e9d4;border-radius:4px;padding:3px 7px;margin-bottom:6px}

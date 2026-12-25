@@ -9,8 +9,8 @@
     const [lat, lon] = card.dataset.point.split(',').map(Number)
     card.xy = [lon, -180/Math.PI*Math.asinh(Math.tan(lat*Math.PI/180))]
     card.place = card.querySelector('strong').textContent
-    card.search = [card.querySelector('a')?.textContent,card.place].join(' ').toLowerCase()
-    card.querySelector('button').onclick = () => focus(card)
+    card.search = [card.querySelector('a')?.textContent,card.place,card.dataset.alias].join(' ').toLowerCase()
+    card.querySelector('button').onclick = () => jump(card)
   }
   function draw(fit=false) {
     const w=map.clientWidth,h=map.clientHeight
@@ -35,7 +35,8 @@
       const pts=[...groups.values()].map(g=>g[0].xy)
       const bounds=[0,1].map(i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))])
       ;[cx,cy]=bounds.map(([a,b])=>(a+b)/2)
-      scale=Math.min((w-76)/(bounds[0][1]-bounds[0][0]),(h-100)/(bounds[1][1]-bounds[1][0]),w/6)
+      const span=Math.max(6,...selected.map(c=>Number(c.dataset.region)||0))
+      scale=Math.min((w-76)/(bounds[0][1]-bounds[0][0]),(h-100)/(bounds[1][1]-bounds[1][0]),w/span)
     }
     const x=t=>w/2+(t-cx)*scale,y=t=>h/2+(t-cy)*scale
     map.style.backgroundSize=360*scale+'px auto'
@@ -58,6 +59,11 @@
       b.style.left=left+'px'
       b.style.top=top+'px'
       b.title=[...new Set(g.map(c=>c.place))].join(' · ')+' ('+g.length+')'
+      const regional=g.every(c=>c.dataset.region)
+      if(regional){
+        b.classList.add('regional')
+        b.title+=' · General area'
+      }
       b.setAttribute('aria-label',b.title)
       b.textContent=g.length>1?g.length:''
       const cluster=g.some(c=>c.dataset.point!==card.dataset.point)
@@ -76,9 +82,9 @@
       map.append(b)
       if (cluster||left<0||left>w||top<0||top>h) continue
       const tag=document.createElement('span')
-      tag.textContent=card.place.split(',')[0]
+      tag.textContent=card.place.split(',')[0]+(regional?' · General area':'')
       map.append(tag)
-      const tw=tag.offsetWidth,tx=Math.max(2,Math.min(w-tw-2,left-tw/2)),ty=top-36
+      const tw=tag.offsetWidth,tx=Math.max(2,Math.min(w-tw-2,left-tw/2)),ty=top-(regional?45:36)
       if (occupied.some(([a,t,r])=>Math.abs(ty-t)<24 && a<tx+tw+6 && r>tx-6)) tag.remove()
       else {
         occupied.push([tx,ty,tx+tw])
@@ -107,9 +113,13 @@
     year.value=year.min
     year.disabled=year.min===year.max
     $('.tally').textContent=visible.length+(visible.length===1?' event':' events')+(pin?' · selected location · Reset to clear':'')
+    jump(null)
+  }
+  function jump(card) {
+    cancelAnimationFrame(frame)
     jumping=true
-    list.scrollTop=0
-    focus(null)
+    list.scrollTop=card?.offsetTop ?? 0
+    focus(card)
     requestAnimationFrame(()=>jumping=false)
   }
   list.onscroll=()=>{
@@ -131,10 +141,7 @@
   }
   year.oninput=()=>{
     const c=visible.filter(c=>c.dataset.year).reduce((a,b)=>Math.abs(b.dataset.year-year.value)<Math.abs(a.dataset.year-year.value)?b:a)
-    jumping=true
-    list.scrollTop=c.offsetTop
-    focus(c)
-    requestAnimationFrame(()=>jumping=false)
+    jump(c)
   }
   $('.show').onclick=()=>{pin=''; refresh()}
   $('.reset').onclick=()=>{
