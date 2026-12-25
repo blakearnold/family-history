@@ -75,3 +75,9 @@ figcaption{padding-top:10px;font-size:17px}figcaption small{margin:8px 0;font-si
 .family-panel+article aside>a{margin-bottom:12px}
 header:has(+.family-panel){padding-bottom:6px}
 @media(max-width:560px){.family-panel{grid-template-columns:1fr 1fr;padding:16px;gap:16px}.family-panel a{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.family-panel small{letter-spacing:.06em}}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;font:15px system-ui}
+.jumps a{padding:8px 13px;background:#e4ece5;border-radius:3px;text-decoration:none}
+.jumps a:hover,.jumps a:focus{background:#cedecf}
+.gen-date{font:14px/1.5 system-ui;color:#59655f;margin-top:4px}
+section[id^=g] h3{margin-top:26px;color:var(--accent)}
+section[id^=g] .row span{max-width:36%}
